@@ -23,8 +23,8 @@ try:
 except ImportError:
     rawpy = None
 
-st.set_page_config(page_title="Snowy Photo Log", layout="wide")
-st.title("Snowy Photo Log")
+st.set_page_config(page_title="Naturalist Hive Photo Log", layout="wide")
+st.title("Naturalist Hive Photo Log")
 st.caption("Create a .zip package (original photos + .geojson) or view one on a map.")
 
 PHOTO_EXTS = (".jpg", ".jpeg", ".png", ".heic", ".heif", ".dng", ".webp", ".tif", ".tiff")
@@ -138,7 +138,7 @@ def extract_exif(pil_img):
 
 def build_package_zip(place_label, items, files_by_name):
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    slug = re.sub(r"[^A-Za-z0-9._-]+", "_", (place_label or "").strip()).strip("_") or "snow_log"
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "_", (place_label or "").strip()).strip("_") or "photo_log"
     base = f"{slug}_{stamp}"
 
     features = []
