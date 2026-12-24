@@ -252,7 +252,7 @@ def render_viewer(fc, photos):
             },
             height=520,
         )
-        st.pydeck_chart(deck, width='content')
+        st.pydeck_chart(deck, width='stretch')
 
     for idx, feat in enumerate(features, start=1):
         props = feat.get("properties") or {}
@@ -266,7 +266,7 @@ def render_viewer(fc, photos):
                 raw_photo = photos.get(archive_path) or photos.get(name) or photos.get(os.path.basename(name))
                 if raw_photo:
                     try:
-                        st.image(make_preview_bytes(open_image(raw_photo, name)), width='content')
+                        st.image(make_preview_bytes(open_image(raw_photo, name)), width='stretch')
                     except Exception as exc:
                         st.warning(f"Preview unavailable: {exc}")
                 else:
@@ -322,7 +322,7 @@ with tab_create:
                 c1, c2 = st.columns([1, 1.4])
                 with c1:
                     if item["preview"]:
-                        st.image(item["preview"], width='content')
+                        st.image(item["preview"], width='stretch')
                     st.caption(
                         f"Time: {item['exif'].get('timestamp_iso') or 'n/a'} | "
                         f"GPS: {gps.get('latitude', 'n/a')}, {gps.get('longitude', 'n/a')} | "
